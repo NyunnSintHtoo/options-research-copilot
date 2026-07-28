@@ -1,0 +1,12 @@
+# Core runtime (fully local mode -- no external services needed)
+fastapi>=0.115
+uvicorn[standard]>=0.32
+pydantic>=2.9
+email-validator>=2.2
+PyJWT>=2.9
+numpy>=2.1
+anthropic>=0.40
+
+# Testing
+pytest>=8.3
+httpx>=0.27

@@ -1,0 +1,4 @@
+# Production extras: Postgres/pgvector storage + Redis rate limiting.
+-r requirements.txt
+psycopg[binary]>=3.2
+redis>=5.0

@@ -1,0 +1,150 @@
+{"qid": "q001", "question": "Why does the expected return of the stock not appear in the Black-Scholes formula?", "relevant": ["black-scholes::model-overview", "black-scholes::risk-neutral-valuation"]}
+{"qid": "q002", "question": "What assumptions does the Black-Scholes model make about the market?", "relevant": ["black-scholes::model-assumptions"]}
+{"qid": "q003", "question": "How are d1 and d2 defined in the Black-Scholes formula?", "relevant": ["black-scholes::the-formula-and-d1-d2"]}
+{"qid": "q004", "question": "What is risk-neutral valuation and how does it relate to option pricing?", "relevant": ["black-scholes::risk-neutral-valuation"]}
+{"qid": "q005", "question": "Is N(d2) the probability that a call option finishes in the money?", "relevant": ["black-scholes::interpreting-n-d1-and-n-d2"]}
+{"qid": "q006", "question": "How does the Merton model adjust Black-Scholes for a continuous dividend yield?", "relevant": ["black-scholes::dividends-and-the-merton-extension"]}
+{"qid": "q007", "question": "Which model should I use to price options on futures contracts?", "relevant": ["black-scholes::black-76-for-futures-and-forwards"]}
+{"qid": "q008", "question": "How do you derive delta by differentiating the Black-Scholes price?", "relevant": ["black-scholes::delta-from-the-formula"]}
+{"qid": "q009", "question": "In what ways does Black-Scholes systematically misprice options in real markets?", "relevant": ["black-scholes::known-limitations"]}
+{"qid": "q010", "question": "Why do traders still use Black-Scholes even though its assumptions are wrong?", "relevant": ["black-scholes::practical-uses-despite-limitations", "black-scholes::known-limitations"]}
+{"qid": "q011", "question": "How is the Black-Scholes partial differential equation derived?", "relevant": ["black-scholes::deriving-the-pde"]}
+{"qid": "q012", "question": "What does it mean to replicate an option with stock and a bond?", "relevant": ["black-scholes::model-overview", "black-scholes::deriving-the-pde"]}
+{"qid": "q013", "question": "Why is delta only an approximation of the probability of finishing in the money?", "relevant": ["black-scholes::interpreting-n-d1-and-n-d2"]}
+{"qid": "q014", "question": "How should discrete cash dividends be handled when using Black-Scholes on a single stock?", "relevant": ["black-scholes::dividends-and-the-merton-extension", "dividends-and-carry::discrete-dividends-versus-continuous-yield"]}
+{"qid": "q015", "question": "Why does an option's price under risk-neutral pricing use the risk-free rate as the drift?", "relevant": ["black-scholes::risk-neutral-valuation"]}
+{"qid": "q016", "question": "What does delta measure and how does it behave for calls and puts?", "relevant": ["greeks::delta"]}
+{"qid": "q017", "question": "What is gamma and why does it matter for hedgers?", "relevant": ["greeks::gamma"]}
+{"qid": "q018", "question": "Why do options lose value as time passes?", "relevant": ["greeks::theta"]}
+{"qid": "q019", "question": "What does vega tell you about an option's sensitivity to volatility?", "relevant": ["greeks::vega"]}
+{"qid": "q020", "question": "Which options have the largest sensitivity to interest rate changes?", "relevant": ["greeks::rho", "dividends-and-carry::interest-rates-and-option-prices-rho-in-context"]}
+{"qid": "q021", "question": "What are vanna and volga?", "relevant": ["greeks::higher-order-greeks-vanna-and-volga"]}
+{"qid": "q022", "question": "How do traders delta hedge an options position in practice?", "relevant": ["greeks::delta-hedging-in-practice"]}
+{"qid": "q023", "question": "Explain gamma scalping and how it makes money.", "relevant": ["greeks::gamma-scalping"]}
+{"qid": "q024", "question": "How do desks aggregate Greeks across an options portfolio and set risk limits?", "relevant": ["greeks::portfolio-greeks-and-risk-limits"]}
+{"qid": "q025", "question": "What happens to gamma and theta for an at-the-money option just before expiration?", "relevant": ["greeks::greeks-near-expiry"]}
+{"qid": "q026", "question": "Why is an at-the-money call's delta slightly above one half?", "relevant": ["black-scholes::delta-from-the-formula", "greeks::delta"]}
+{"qid": "q027", "question": "How often should I rebalance a delta hedge?", "relevant": ["greeks::delta-hedging-in-practice"]}
+{"qid": "q028", "question": "What is the relationship between gamma and theta for a hedged option position?", "relevant": ["greeks::gamma-scalping", "greeks::gamma"]}
+{"qid": "q029", "question": "How does theta decay accelerate as expiry approaches?", "relevant": ["greeks::theta", "greeks::greeks-near-expiry"]}
+{"qid": "q030", "question": "Why is vega highest for at-the-money long-dated options?", "relevant": ["greeks::vega"]}
+{"qid": "q031", "question": "How does Monte Carlo pricing of an option work at a basic level?", "relevant": ["monte-carlo::monte-carlo-pricing-fundamentals"]}
+{"qid": "q032", "question": "How do you simulate terminal stock prices under geometric Brownian motion?", "relevant": ["monte-carlo::simulating-geometric-brownian-motion"]}
+{"qid": "q033", "question": "How do you compute the standard error and a 95 percent confidence interval for a Monte Carlo price?", "relevant": ["monte-carlo::standard-error-and-confidence-intervals"]}
+{"qid": "q034", "question": "What are antithetic variates and why do they reduce variance?", "relevant": ["monte-carlo::antithetic-variates"]}
+{"qid": "q035", "question": "How does the control variate technique improve Monte Carlo estimates?", "relevant": ["monte-carlo::control-variates"]}
+{"qid": "q036", "question": "What are Sobol sequences and quasi-Monte Carlo methods?", "relevant": ["monte-carlo::quasi-monte-carlo-and-sobol-sequences"]}
+{"qid": "q037", "question": "How do you price Asian or barrier options with simulation?", "relevant": ["monte-carlo::pricing-path-dependent-options"]}
+{"qid": "q038", "question": "How does least-squares Monte Carlo handle early exercise for American options?", "relevant": ["monte-carlo::american-options-least-squares-monte-carlo"]}
+{"qid": "q039", "question": "Which variance reduction technique should I choose for my simulation?", "relevant": ["monte-carlo::variance-reduction-choosing-a-technique"]}
+{"qid": "q040", "question": "How can I make my Monte Carlo pricer reproducible and check its convergence?", "relevant": ["monte-carlo::convergence-diagnostics-and-reproducibility"]}
+{"qid": "q041", "question": "At what rate does Monte Carlo error shrink as I add more paths?", "relevant": ["monte-carlo::standard-error-and-confidence-intervals", "monte-carlo::monte-carlo-pricing-fundamentals"]}
+{"qid": "q042", "question": "Why is the drift set to r minus q minus half sigma squared when simulating GBM?", "relevant": ["monte-carlo::simulating-geometric-brownian-motion"]}
+{"qid": "q043", "question": "When does antithetic sampling fail to help much?", "relevant": ["monte-carlo::antithetic-variates", "monte-carlo::variance-reduction-choosing-a-technique"]}
+{"qid": "q044", "question": "Why use Monte Carlo instead of a closed-form formula at all?", "relevant": ["monte-carlo::monte-carlo-pricing-fundamentals", "numerical-methods::choosing-a-method-lattice-pde-or-monte-carlo"]}
+{"qid": "q045", "question": "What regression is performed in the Longstaff-Schwartz method?", "relevant": ["monte-carlo::american-options-least-squares-monte-carlo"]}
+{"qid": "q046", "question": "How does a binomial tree price an option?", "relevant": ["numerical-methods::binomial-trees"]}
+{"qid": "q047", "question": "What are the up and down factors in the Cox-Ross-Rubinstein tree?", "relevant": ["numerical-methods::cox-ross-rubinstein-parameterisation"]}
+{"qid": "q048", "question": "What advantages do trinomial trees have over binomial trees?", "relevant": ["numerical-methods::trinomial-trees-and-their-advantages"]}
+{"qid": "q049", "question": "How are finite difference methods used to solve the option pricing PDE?", "relevant": ["numerical-methods::finite-difference-methods"]}
+{"qid": "q050", "question": "How do you back out implied volatility from a market price using Newton-Raphson?", "relevant": ["numerical-methods::solving-implied-volatility-newton-raphson"]}
+{"qid": "q051", "question": "When should bisection be used instead of Newton's method for implied vol?", "relevant": ["numerical-methods::bisection-and-robust-root-finding"]}
+{"qid": "q052", "question": "How do you estimate Greeks numerically with bump-and-reprice?", "relevant": ["numerical-methods::greeks-by-finite-difference"]}
+{"qid": "q053", "question": "What stability issues arise with explicit finite difference schemes?", "relevant": ["numerical-methods::stability-and-convergence-considerations"]}
+{"qid": "q054", "question": "How does a lattice decide whether to exercise an American option at each node?", "relevant": ["numerical-methods::pricing-american-options-on-trees"]}
+{"qid": "q055", "question": "Should I use a tree, a PDE solver, or simulation for my pricing problem?", "relevant": ["numerical-methods::choosing-a-method-lattice-pde-or-monte-carlo"]}
+{"qid": "q056", "question": "Why does the binomial price converge to Black-Scholes as steps increase?", "relevant": ["numerical-methods::binomial-trees", "numerical-methods::cox-ross-rubinstein-parameterisation"]}
+{"qid": "q057", "question": "What is the Crank-Nicolson scheme and why is it popular?", "relevant": ["numerical-methods::finite-difference-methods", "numerical-methods::stability-and-convergence-considerations"]}
+{"qid": "q058", "question": "Why is vega a poor input to Newton-Raphson for deep out-of-the-money options?", "relevant": ["numerical-methods::solving-implied-volatility-newton-raphson", "numerical-methods::bisection-and-robust-root-finding"]}
+{"qid": "q059", "question": "What step sizes should I use when computing finite-difference Greeks?", "relevant": ["numerical-methods::greeks-by-finite-difference"]}
+{"qid": "q060", "question": "How many time steps does a binomial tree need for an accurate American option price?", "relevant": ["numerical-methods::pricing-american-options-on-trees", "numerical-methods::stability-and-convergence-considerations"]}
+{"qid": "q061", "question": "State the put-call parity relation for European options.", "relevant": ["parity-and-bounds::put-call-parity"]}
+{"qid": "q062", "question": "What are conversion and reversal arbitrage trades?", "relevant": ["parity-and-bounds::parity-arbitrage-conversions-and-reversals"]}
+{"qid": "q063", "question": "How does put-call parity change when the stock pays dividends?", "relevant": ["parity-and-bounds::parity-with-dividends", "dividends-and-carry::put-call-parity-with-carry-the-general-relation"]}
+{"qid": "q064", "question": "How do you build a synthetic long stock position from options?", "relevant": ["parity-and-bounds::synthetic-positions"]}
+{"qid": "q065", "question": "What are the no-arbitrage upper and lower bounds on a call option's price?", "relevant": ["parity-and-bounds::lower-and-upper-bounds-for-calls"]}
+{"qid": "q066", "question": "What is the lower bound for a European put price?", "relevant": ["parity-and-bounds::lower-and-upper-bounds-for-puts"]}
+{"qid": "q067", "question": "Why should you never exercise an American call early on a non-dividend stock?", "relevant": ["parity-and-bounds::early-exercise-of-american-calls", "american-vs-european::why-american-calls-on-non-dividend-stocks-are-never-exercised-early"]}
+{"qid": "q068", "question": "Under what conditions is early exercise of an American put optimal?", "relevant": ["parity-and-bounds::early-exercise-of-american-puts", "american-vs-european::early-exercise-of-american-puts"]}
+{"qid": "q069", "question": "What is a box spread and what does its price reveal?", "relevant": ["parity-and-bounds::box-spreads", "dividends-and-carry::repo-funding-spreads-and-the-real-cost-of-hedging"]}
+{"qid": "q070", "question": "Does put-call parity hold exactly for American options?", "relevant": ["parity-and-bounds::american-options-and-parity-inequalities"]}
+{"qid": "q071", "question": "Is put-call parity model-free or does it depend on Black-Scholes assumptions?", "relevant": ["parity-and-bounds::put-call-parity", "dividends-and-carry::put-call-parity-with-carry-the-general-relation"]}
+{"qid": "q072", "question": "Why does an apparent parity violation in a hard-to-borrow stock not imply free money?", "relevant": ["dividends-and-carry::hard-to-borrow-stocks-and-negative-carry", "parity-and-bounds::parity-arbitrage-conversions-and-reversals"]}
+{"qid": "q073", "question": "How can a European put trade below its intrinsic value?", "relevant": ["parity-and-bounds::lower-and-upper-bounds-for-puts", "american-vs-european::early-exercise-of-american-puts"]}
+{"qid": "q074", "question": "How do you create a synthetic call from stock and a put?", "relevant": ["parity-and-bounds::synthetic-positions", "option-strategies::protective-puts"]}
+{"qid": "q075", "question": "What inequality bounds hold between American call and put prices?", "relevant": ["parity-and-bounds::american-options-and-parity-inequalities"]}
+{"qid": "q076", "question": "How is historical volatility calculated from past returns?", "relevant": ["volatility::historical-volatility"]}
+{"qid": "q077", "question": "What is implied volatility and what does it represent?", "relevant": ["volatility::implied-volatility"]}
+{"qid": "q078", "question": "Why do implied volatilities form a smile across strikes?", "relevant": ["volatility::the-volatility-smile"]}
+{"qid": "q079", "question": "Why are out-of-the-money puts on equity indexes so expensive?", "relevant": ["volatility::skew-why-puts-are-expensive"]}
+{"qid": "q080", "question": "What does the volatility term structure look like in calm versus stressed markets?", "relevant": ["volatility::volatility-term-structure"]}
+{"qid": "q081", "question": "What is a volatility surface and how is it built?", "relevant": ["volatility::the-volatility-surface"]}
+{"qid": "q082", "question": "How is the VIX index calculated and what does it measure?", "relevant": ["volatility::vix-and-variance-pricing"]}
+{"qid": "q083", "question": "What is the difference between sticky strike and sticky delta behaviour?", "relevant": ["volatility::sticky-strike-versus-sticky-delta"]}
+{"qid": "q084", "question": "What is the volatility risk premium?", "relevant": ["volatility::realised-versus-implied-the-volatility-risk-premium"]}
+{"qid": "q085", "question": "What instruments can I use to trade volatility directly?", "relevant": ["volatility::trading-volatility"]}
+{"qid": "q086", "question": "Does implied volatility predict future realised volatility well?", "relevant": ["volatility::realised-versus-implied-the-volatility-risk-premium", "volatility::implied-volatility"]}
+{"qid": "q087", "question": "Why did the volatility smile appear after the 1987 crash?", "relevant": ["volatility::the-volatility-smile", "volatility::skew-why-puts-are-expensive"]}
+{"qid": "q088", "question": "How do practitioners annualise standard deviation of daily returns?", "relevant": ["volatility::historical-volatility"]}
+{"qid": "q089", "question": "Why does selling variance systematically earn a premium over time?", "relevant": ["volatility::realised-versus-implied-the-volatility-risk-premium", "volatility::trading-volatility"]}
+{"qid": "q090", "question": "How does the VIX relate to variance swap pricing?", "relevant": ["volatility::vix-and-variance-pricing"]}
+{"qid": "q091", "question": "How does a covered call strategy work and what are its risks?", "relevant": ["option-strategies::covered-calls"]}
+{"qid": "q092", "question": "How does buying a protective put insure a stock position?", "relevant": ["option-strategies::protective-puts"]}
+{"qid": "q093", "question": "What is a zero-cost collar and who uses it?", "relevant": ["option-strategies::collars"]}
+{"qid": "q094", "question": "When is a bull call spread better than buying a call outright?", "relevant": ["option-strategies::bull-call-spreads"]}
+{"qid": "q095", "question": "How does a bear put spread express a moderately bearish view?", "relevant": ["option-strategies::bear-put-spreads"]}
+{"qid": "q096", "question": "What must happen for a long straddle to make money?", "relevant": ["option-strategies::straddles"]}
+{"qid": "q097", "question": "How does a strangle differ from a straddle?", "relevant": ["option-strategies::strangles", "option-strategies::straddles"]}
+{"qid": "q098", "question": "What is a butterfly spread and when does it pay off best?", "relevant": ["option-strategies::butterflies"]}
+{"qid": "q099", "question": "How do iron condors generate income and how are they managed?", "relevant": ["option-strategies::iron-condors"]}
+{"qid": "q100", "question": "Why does a calendar spread profit from time decay differences?", "relevant": ["option-strategies::calendar-spreads"]}
+{"qid": "q101", "question": "Which option structures let me hedge a concentrated stock position without selling it?", "relevant": ["option-strategies::collars", "option-strategies::protective-puts"]}
+{"qid": "q102", "question": "What are the risks of selling naked strangles for premium?", "relevant": ["option-strategies::strangles", "market-mechanics::margin-requirements-for-option-positions"]}
+{"qid": "q103", "question": "How do butterfly prices reveal the market's implied probability distribution?", "relevant": ["option-strategies::butterflies"]}
+{"qid": "q104", "question": "Why are calendar spreads long vega?", "relevant": ["option-strategies::calendar-spreads"]}
+{"qid": "q105", "question": "Which strategy should I use to bet on a big move around earnings?", "relevant": ["option-strategies::straddles", "option-strategies::strangles"]}
+{"qid": "q106", "question": "What is the difference between American and European exercise styles?", "relevant": ["american-vs-european::exercise-styles-compared"]}
+{"qid": "q107", "question": "How is the early exercise premium of an American option measured?", "relevant": ["american-vs-european::the-early-exercise-premium"]}
+{"qid": "q108", "question": "When should I exercise an American call just before an ex-dividend date?", "relevant": ["american-vs-european::dividends-and-the-early-exercise-decision-for-calls", "dividends-and-carry::ex-dividend-mechanics"]}
+{"qid": "q109", "question": "What is the optimal exercise boundary for an American put?", "relevant": ["american-vs-european::the-optimal-exercise-boundary"]}
+{"qid": "q110", "question": "What is a Bermudan option and where do they appear?", "relevant": ["american-vs-european::bermudan-options"]}
+{"qid": "q111", "question": "Is it better to sell an in-the-money option or exercise it?", "relevant": ["american-vs-european::exercise-versus-selling-extracting-value"]}
+{"qid": "q112", "question": "Which index options are cash settled rather than physically delivered?", "relevant": ["american-vs-european::cash-settlement-versus-physical-delivery", "american-vs-european::style-settlement-and-contract-choice-spx-versus-spy"]}
+{"qid": "q113", "question": "What are the differences between SPX and SPY options?", "relevant": ["american-vs-european::style-settlement-and-contract-choice-spx-versus-spy"]}
+{"qid": "q114", "question": "Why is an American option always worth at least as much as a European one?", "relevant": ["american-vs-european::exercise-styles-compared", "american-vs-european::the-early-exercise-premium"]}
+{"qid": "q115", "question": "What is a special opening quotation in index option settlement?", "relevant": ["american-vs-european::cash-settlement-versus-physical-delivery"]}
+{"qid": "q116", "question": "Are in-the-money options exercised automatically at expiration?", "relevant": ["american-vs-european::exercise-versus-selling-extracting-value", "market-mechanics::the-clearinghouse-occ-and-counterparty-risk"]}
+{"qid": "q117", "question": "How does high volatility affect the decision to exercise early?", "relevant": ["american-vs-european::the-early-exercise-premium"]}
+{"qid": "q118", "question": "How many shares does one equity option contract control?", "relevant": ["market-mechanics::contract-specifications-and-multipliers"]}
+{"qid": "q119", "question": "How are option contracts adjusted after a stock split?", "relevant": ["market-mechanics::contract-specifications-and-multipliers"]}
+{"qid": "q120", "question": "What are 0DTE options and why do they concentrate gamma?", "relevant": ["market-mechanics::expiration-cycles-and-weeklies"]}
+{"qid": "q121", "question": "How much margin does a naked short option require?", "relevant": ["market-mechanics::margin-requirements-for-option-positions"]}
+{"qid": "q122", "question": "How does portfolio margin differ from Reg-T margin?", "relevant": ["market-mechanics::margin-requirements-for-option-positions"]}
+{"qid": "q123", "question": "How does the assignment process work when an option holder exercises?", "relevant": ["market-mechanics::assignment-how-short-option-holders-get-chosen"]}
+{"qid": "q124", "question": "What is pin risk at option expiration?", "relevant": ["market-mechanics::pin-risk-and-expiration-day-uncertainty"]}
+{"qid": "q125", "question": "What is the difference between volume and open interest?", "relevant": ["market-mechanics::open-interest-and-volume"]}
+{"qid": "q126", "question": "How do options market makers hedge and make money?", "relevant": ["market-mechanics::market-makers-and-the-bid-ask-spread"]}
+{"qid": "q127", "question": "What role does the OCC play in the listed options market?", "relevant": ["market-mechanics::the-clearinghouse-occ-and-counterparty-risk"]}
+{"qid": "q128", "question": "What do in the money, at the money, and out of the money mean?", "relevant": ["market-mechanics::moneyness-vocabulary-itm-atm-otm"]}
+{"qid": "q129", "question": "Why do traders quote strikes by delta, like a 25-delta put?", "relevant": ["market-mechanics::moneyness-vocabulary-itm-atm-otm"]}
+{"qid": "q130", "question": "Why should I avoid market orders in illiquid option series?", "relevant": ["market-mechanics::order-types-and-execution-in-options-markets"]}
+{"qid": "q131", "question": "What is leg risk and how do complex order books avoid it?", "relevant": ["market-mechanics::order-types-and-execution-in-options-markets"]}
+{"qid": "q132", "question": "Why does the stock price tend to pin at strikes with large open interest?", "relevant": ["market-mechanics::pin-risk-and-expiration-day-uncertainty", "market-mechanics::open-interest-and-volume"]}
+{"qid": "q133", "question": "Do dividends make call options cheaper or more expensive?", "relevant": ["dividends-and-carry::how-dividends-affect-option-prices"]}
+{"qid": "q134", "question": "What happens to the stock price on the ex-dividend date?", "relevant": ["dividends-and-carry::ex-dividend-mechanics"]}
+{"qid": "q135", "question": "When is a continuous dividend yield model appropriate versus discrete dividends?", "relevant": ["dividends-and-carry::discrete-dividends-versus-continuous-yield"]}
+{"qid": "q136", "question": "What is cost of carry and how does it link spot and forward prices?", "relevant": ["dividends-and-carry::cost-of-carry"]}
+{"qid": "q137", "question": "What is the at-the-money-forward strike and why is it special?", "relevant": ["dividends-and-carry::the-forward-price-and-options"]}
+{"qid": "q138", "question": "How do rising interest rates affect call and put prices?", "relevant": ["dividends-and-carry::interest-rates-and-option-prices-rho-in-context", "greeks::rho"]}
+{"qid": "q139", "question": "How does stock borrow cost affect option prices?", "relevant": ["dividends-and-carry::hard-to-borrow-stocks-and-negative-carry"]}
+{"qid": "q140", "question": "Why might my short call in a spread be assigned right before a dividend?", "relevant": ["dividends-and-carry::dividend-risk-in-short-call-positions", "market-mechanics::assignment-how-short-option-holders-get-chosen"]}
+{"qid": "q141", "question": "Write down put-call parity including both dividends and interest rates.", "relevant": ["dividends-and-carry::put-call-parity-with-carry-the-general-relation", "parity-and-bounds::parity-with-dividends"]}
+{"qid": "q142", "question": "How can box spreads be used as a financing instrument?", "relevant": ["dividends-and-carry::repo-funding-spreads-and-the-real-cost-of-hedging", "parity-and-bounds::box-spreads"]}
+{"qid": "q143", "question": "How can the implied forward price be extracted from option prices?", "relevant": ["dividends-and-carry::the-forward-price-and-options"]}
+{"qid": "q144", "question": "What is a dividend play run by market makers around ex-dates?", "relevant": ["dividends-and-carry::ex-dividend-mechanics"]}
+{"qid": "q145", "question": "How do funding spreads show up as basis between futures, boxes, and options?", "relevant": ["dividends-and-carry::repo-funding-spreads-and-the-real-cost-of-hedging"]}
+{"qid": "q146", "question": "What happens to my covered call if the stock is called away at the dividend?", "relevant": ["dividends-and-carry::dividend-risk-in-short-call-positions", "option-strategies::covered-calls"]}
+{"qid": "q147", "question": "Why do puts get more valuable when the dividend yield rises?", "relevant": ["dividends-and-carry::how-dividends-affect-option-prices", "black-scholes::dividends-and-the-merton-extension"]}
+{"qid": "q148", "question": "What is contango in the cost of carry for commodities?", "relevant": ["dividends-and-carry::cost-of-carry"]}
+{"qid": "q149", "question": "How do skewed put prices affect the strikes of a zero-cost collar?", "relevant": ["option-strategies::collars", "volatility::skew-why-puts-are-expensive"]}
+{"qid": "q150", "question": "Why does gamma hedging by dealers amplify or dampen market moves?", "relevant": ["greeks::delta-hedging-in-practice", "market-mechanics::expiration-cycles-and-weeklies"]}
