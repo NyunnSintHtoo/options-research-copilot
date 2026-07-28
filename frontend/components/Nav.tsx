@@ -1,18 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
-import { clearSession, getEmail } from "@/lib/api";
+import { usePathname } from "next/navigation";
 
 export default function Nav() {
   const pathname = usePathname();
-  const router = useRouter();
-  const [email, setEmail] = useState<string | null>(null);
-
-  useEffect(() => {
-    setEmail(getEmail());
-  }, [pathname]);
 
   const links = [
     { href: "/", label: "Overview" },
@@ -43,26 +35,6 @@ export default function Nav() {
               {l.label}
             </Link>
           ))}
-          {email ? (
-            <button
-              onClick={() => {
-                clearSession();
-                setEmail(null);
-                router.push("/");
-              }}
-              className="rounded-lg border hairline bg-white px-3 py-1.5 text-ink-secondary shadow-sm hover:text-ink"
-              title={email}
-            >
-              Sign out
-            </button>
-          ) : (
-            <Link
-              href="/login"
-              className="rounded-lg bg-accent px-3.5 py-1.5 font-medium text-white shadow-sm hover:bg-accent-hover"
-            >
-              Sign in
-            </Link>
-          )}
         </nav>
       </div>
     </header>

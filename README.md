@@ -11,6 +11,12 @@ Built with **FastAPI + Next.js 15 (App Router, TypeScript, Tailwind)**, JWT
 auth, sliding-window rate limiting, and a retrieval pipeline (BM25 + dense +
 re-ranking) evaluated on a **hand-labeled 150-question benchmark**.
 
+The demo is **anonymous-first**: no login required. The browser generates a
+UUID once, stores it in localStorage, and sends it as an `X-Anon-Id` header;
+the backend get-or-creates a lightweight anonymous identity for it. The full
+JWT register/login flow remains available through the `/auth` API endpoints
+(a valid bearer token always wins over the anon header).
+
 The whole system runs **fully offline with zero external services** — no
 Postgres, no Redis, no API keys required — while keeping real
 pgvector / Redis / Anthropic code paths that activate via environment
@@ -25,7 +31,7 @@ flowchart LR
     end
 
     subgraph api [FastAPI backend]
-        MW[JWT auth + rate limit middleware]
+        MW[Identity: JWT or X-Anon-Id<br/>+ rate limit middleware]
         RT{Intent router}
         subgraph rag [RAG pipeline]
             BM25[BM25 index]
@@ -99,14 +105,15 @@ npm install
 npm run dev          # http://localhost:3000  (proxies to NEXT_PUBLIC_API_URL)
 ```
 
-Register with any email/password on the login page and start asking. Without
-an `ANTHROPIC_API_KEY` the app runs in deterministic mode: extractive answers
+Open http://localhost:3000 and start asking — **no login needed** (the
+frontend sends a per-browser `X-Anon-Id` automatically). Without an
+`ANTHROPIC_API_KEY` the app runs in deterministic mode: extractive answers
 with citations, regex-based pricing extraction — it never crashes keyless.
 
 Tests:
 
 ```bash
-cd backend && .venv/Scripts/python -m pytest tests/ -q   # 43 tests
+cd backend && .venv/Scripts/python -m pytest tests/ -q   # 52 tests
 ```
 
 ### Docker (production-shaped stack)
@@ -132,17 +139,20 @@ All via environment variables (see `backend/.env.example`):
 
 ## API
 
-| Method | Path | Auth | Description |
+| Method | Path | Identity | Description |
 |---|---|---|---|
 | POST | `/auth/register` | – | Create account, returns JWT |
 | POST | `/auth/login` | – | Returns JWT |
-| GET | `/auth/me` | ✓ | Current user |
-| POST | `/search` | ✓ | Retrieval only: `{query, k, mode: hybrid\|bm25\|dense, rerank}` |
-| POST | `/chat` | ✓ | Routed: research → cited answer + sources; pricing → structured result |
-| POST | `/price` | ✓ | Pricing directly: NL `query` or explicit `params`, engine `auto\|black_scholes\|monte_carlo` |
+| GET | `/auth/me` | JWT | Current user (strict bearer-token route) |
+| POST | `/search` | JWT or `X-Anon-Id` | Retrieval only: `{query, k, mode: hybrid\|bm25\|dense, rerank}` |
+| POST | `/chat` | JWT or `X-Anon-Id` | Routed: research → cited answer + sources; pricing → structured result |
+| POST | `/price` | JWT or `X-Anon-Id` | Pricing directly: NL `query` or explicit `params`, engine `auto\|black_scholes\|monte_carlo` |
 | GET | `/health` | – | Status + active backends |
 | GET | `/metrics/eval` | – | Latest benchmark results (drives the frontend eval page) |
 
+Identity resolution: a valid JWT bearer token wins; otherwise a well-formed
+`X-Anon-Id` header (8-64 chars of `A-Za-z0-9_-`) get-or-creates an anonymous
+identity; neither → 401. Rate limits key off the resolved identity.
 Interactive docs at `http://localhost:8000/docs`.
 
 ### The pricing agent
@@ -159,7 +169,7 @@ Interactive docs at `http://localhost:8000/docs`.
 Example:
 
 ```bash
-curl -X POST localhost:8000/chat -H "Authorization: Bearer $TOKEN" \
+curl -X POST localhost:8000/chat -H "X-Anon-Id: demo-anon-12345678" \
   -H "Content-Type: application/json" \
   -d '{"query": "Use Monte Carlo to price a 6-month call, spot 100, strike 105, vol 25%, rate 4%"}'
 # → {"kind":"pricing","pricing":{"engine":"monte_carlo","price":5.7522,
@@ -190,10 +200,10 @@ backend/
   app/            FastAPI app: routers, retrieval, rag, agent, storage, auth
   corpus/         10 markdown docs → 101 chunks at ingest
   eval/           benchmark.jsonl (150 q), run_eval.py, results.md/json
-  tests/          43 pytest tests (auth, retrieval, pricing, agent, rate limit)
+  tests/          52 pytest tests (auth, identity, retrieval, pricing, agent, rate limit)
   ingest.py       chunk + embed + index the corpus
 frontend/
-  app/            Next.js App Router: landing, login, chat workspace, eval page
+  app/            Next.js App Router: landing, chat workspace, eval page
   components/     Nav, PricingCard
   lib/api.ts      typed API client
 docker-compose.yml  pgvector + redis + api + web

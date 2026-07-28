@@ -9,13 +9,13 @@ from ..agent.router import detect_intent, run_pricing
 from ..models import ChatRequest, ChatResponse, PriceRequest, SourceChunk
 from ..rag.answerer import generate_answer
 from ..retrieval.hybrid import get_retriever
-from ..security import get_current_user
+from ..security import get_current_identity
 
 router = APIRouter(prefix="/chat", tags=["chat"])
 
 
 @router.post("", response_model=ChatResponse)
-def chat(body: ChatRequest, _user: str = Depends(get_current_user)) -> ChatResponse:
+def chat(body: ChatRequest, _user: str = Depends(get_current_identity)) -> ChatResponse:
     intent = detect_intent(body.query)
 
     if intent == "pricing":

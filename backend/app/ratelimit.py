@@ -25,7 +25,7 @@ from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.responses import JSONResponse
 
 from .config import get_settings
-from .security import decode_token
+from .security import ANON_ID_RE, decode_token
 
 EXEMPT_PATHS = {"/health", "/docs", "/openapi.json", "/redoc"}
 
@@ -94,6 +94,7 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
 
     @staticmethod
     def _client_key(request: Request) -> str:
+        """Resolved identity: JWT sub, else X-Anon-Id, else client IP."""
         auth = request.headers.get("authorization", "")
         if auth.lower().startswith("bearer "):
             try:
@@ -102,6 +103,9 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
                     return f"user:{payload['sub']}"
             except Exception:
                 pass
+        anon_id = request.headers.get("x-anon-id", "")
+        if anon_id and ANON_ID_RE.fullmatch(anon_id):
+            return f"anon:{anon_id}"
         host = request.client.host if request.client else "unknown"
         return f"ip:{host}"
 

@@ -1,28 +1,30 @@
 export const API_URL =
   process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
-// --- token storage --------------------------------------------------------
+// --- identity --------------------------------------------------------------
+// Anonymous-first: a per-browser UUID generated once, stored in localStorage,
+// and sent as X-Anon-Id on every request. No login needed to use the app.
+// The full JWT flow remains available through the /auth API endpoints; if a
+// token is present in localStorage it is attached and wins on the backend.
 const TOKEN_KEY = "orc_token";
-const EMAIL_KEY = "orc_email";
+const ANON_KEY = "orc_anon_id";
+
+export function getAnonId(): string | null {
+  if (typeof window === "undefined") return null;
+  let id = window.localStorage.getItem(ANON_KEY);
+  if (!id) {
+    id =
+      typeof crypto !== "undefined" && "randomUUID" in crypto
+        ? crypto.randomUUID()
+        : `anon-${Date.now()}-${Math.random().toString(36).slice(2, 12)}`;
+    window.localStorage.setItem(ANON_KEY, id);
+  }
+  return id;
+}
 
 export function getToken(): string | null {
   if (typeof window === "undefined") return null;
   return window.localStorage.getItem(TOKEN_KEY);
-}
-
-export function getEmail(): string | null {
-  if (typeof window === "undefined") return null;
-  return window.localStorage.getItem(EMAIL_KEY);
-}
-
-export function setSession(token: string, email: string) {
-  window.localStorage.setItem(TOKEN_KEY, token);
-  window.localStorage.setItem(EMAIL_KEY, email);
-}
-
-export function clearSession() {
-  window.localStorage.removeItem(TOKEN_KEY);
-  window.localStorage.removeItem(EMAIL_KEY);
 }
 
 // --- types (mirror backend Pydantic models) --------------------------------
@@ -118,13 +120,13 @@ export class ApiError extends Error {
 
 async function request<T>(
   path: string,
-  options: { method?: string; body?: unknown; auth?: boolean } = {},
+  options: { method?: string; body?: unknown } = {},
 ): Promise<T> {
   const headers: Record<string, string> = { "Content-Type": "application/json" };
-  if (options.auth) {
-    const token = getToken();
-    if (token) headers["Authorization"] = `Bearer ${token}`;
-  }
+  const token = getToken();
+  if (token) headers["Authorization"] = `Bearer ${token}`;
+  const anonId = getAnonId();
+  if (anonId) headers["X-Anon-Id"] = anonId;
   const resp = await fetch(`${API_URL}${path}`, {
     method: options.method || "GET",
     headers,
@@ -145,25 +147,10 @@ async function request<T>(
 }
 
 // --- endpoints -------------------------------------------------------------
-export function register(email: string, password: string) {
-  return request<{ access_token: string; email: string }>("/auth/register", {
-    method: "POST",
-    body: { email, password },
-  });
-}
-
-export function login(email: string, password: string) {
-  return request<{ access_token: string; email: string }>("/auth/login", {
-    method: "POST",
-    body: { email, password },
-  });
-}
-
 export function chat(query: string) {
   return request<ChatResponse>("/chat", {
     method: "POST",
     body: { query },
-    auth: true,
   });
 }
 

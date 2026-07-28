@@ -1,17 +1,9 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useRef, useState } from "react";
 import Nav from "@/components/Nav";
 import PricingCard from "@/components/PricingCard";
-import {
-  ApiError,
-  chat,
-  clearSession,
-  getToken,
-  PricingResult,
-  SourceChunk,
-} from "@/lib/api";
+import { ApiError, chat, PricingResult, SourceChunk } from "@/lib/api";
 
 interface Message {
   role: "user" | "assistant";
@@ -30,18 +22,11 @@ const SUGGESTIONS = [
 ];
 
 export default function ChatPage() {
-  const router = useRouter();
-  const [ready, setReady] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [activeSources, setActiveSources] = useState<SourceChunk[]>([]);
   const bottomRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!getToken()) router.replace("/login");
-    else setReady(true);
-  }, [router]);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -69,11 +54,6 @@ export default function ChatPage() {
         setActiveSources(res.sources);
       }
     } catch (err) {
-      if (err instanceof ApiError && err.status === 401) {
-        clearSession();
-        router.replace("/login");
-        return;
-      }
       setMessages((m) => [
         ...m,
         {
@@ -94,8 +74,6 @@ export default function ChatPage() {
     e.preventDefault();
     send(input);
   }
-
-  if (!ready) return <div className="min-h-screen bg-paper" />;
 
   return (
     <div className="flex h-screen flex-col bg-paper">
