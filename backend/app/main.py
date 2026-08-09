@@ -45,7 +45,11 @@ def create_app() -> FastAPI:
             "chunks_indexed": store.count_chunks(),
             "storage": "pgvector" if settings.database_url else "sqlite",
             "rate_limit_backend": "redis" if settings.redis_url else "memory",
-            "llm": "anthropic" if settings.anthropic_api_key else "extractive-fallback",
+            "llm": (
+                "anthropic"
+                if settings.anthropic_api_key
+                else "gemini" if settings.gemini_api_key else "extractive-fallback"
+            ),
         }
 
     @app.get("/metrics/eval", tags=["ops"])
