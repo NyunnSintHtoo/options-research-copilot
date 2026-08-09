@@ -37,8 +37,11 @@ class Settings(BaseModel):
     rate_limit_window_seconds: int = int(os.environ.get("RATE_LIMIT_WINDOW", "60"))
 
     # --- LLM (optional) --------------------------------------------------
+    # Provider precedence for answer generation: Anthropic > Gemini > extractive.
     anthropic_api_key: str | None = os.environ.get("ANTHROPIC_API_KEY") or None
     anthropic_model: str = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5")
+    gemini_api_key: str | None = os.environ.get("GEMINI_API_KEY") or None
+    gemini_model: str = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
 
     # --- retrieval -------------------------------------------------------
     embedding_dim: int = 512

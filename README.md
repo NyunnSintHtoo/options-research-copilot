@@ -106,9 +106,10 @@ npm run dev          # http://localhost:3000  (proxies to NEXT_PUBLIC_API_URL)
 ```
 
 Open http://localhost:3000 and start asking — **no login needed** (the
-frontend sends a per-browser `X-Anon-Id` automatically). Without an
-`ANTHROPIC_API_KEY` the app runs in deterministic mode: extractive answers
-with citations, regex-based pricing extraction — it never crashes keyless.
+frontend sends a per-browser `X-Anon-Id` automatically). Answer generation
+picks the first available provider: Claude (`ANTHROPIC_API_KEY`), then
+Gemini (`GEMINI_API_KEY`), then the deterministic extractive answerer —
+it never crashes keyless.
 
 Tests:
 
@@ -187,7 +188,7 @@ stand-ins** behind pluggable interfaces — documented honestly:
 |---|---|---|
 | Dense embedder | IDF-weighted hashed n-gram TF-IDF (512-dim), `Embedder` interface | `sentence-transformers` MiniLM, OpenAI/Voyage embedding APIs |
 | Re-ranker | Lexical proximity + IDF coverage scorer, `Reranker` interface | Cross-encoder (`ms-marco-MiniLM`), Cohere/Voyage rerank APIs |
-| Answer generation | Extractive sentence-stitching with citations | Claude (`claude-sonnet-5`) — already wired, activates with `ANTHROPIC_API_KEY` |
+| Answer generation | Extractive sentence-stitching with citations | Claude (`claude-sonnet-5`) via `ANTHROPIC_API_KEY`, or Gemini (`gemini-2.5-flash`) via `GEMINI_API_KEY` — both already wired; precedence Anthropic > Gemini > extractive |
 
 The storage, fusion, eval harness, and API layers are model-agnostic; only
 `embed()` / `score()` change. The eval numbers above measure the demo models
