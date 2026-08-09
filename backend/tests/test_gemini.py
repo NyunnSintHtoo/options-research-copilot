@@ -22,11 +22,11 @@ def _chunks() -> list[RetrievedChunk]:
 
 
 class _FakeResponse:
+    status_code = 200
+    text = ""
+
     def __init__(self, payload):
         self._payload = payload
-
-    def raise_for_status(self):
-        return None
 
     def json(self):
         return self._payload

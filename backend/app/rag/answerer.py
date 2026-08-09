@@ -8,9 +8,12 @@ receive the same retrieved chunks and the same citation instructions.
 """
 from __future__ import annotations
 
+import logging
 import re
 
 import httpx
+
+logger = logging.getLogger(__name__)
 
 from ..config import get_settings
 from ..retrieval.embedder import tokenize
@@ -68,17 +71,25 @@ def _gemini_answer(query: str, chunks: list[RetrievedChunk]) -> tuple[str, str]:
                     ],
                 }
             ],
-            "generationConfig": {"maxOutputTokens": 700},
+            "generationConfig": {
+                # Gemini 2.5 models spend from the same cap on internal
+                # "thinking"; keep it off so the budget goes to the answer.
+                "maxOutputTokens": 1024,
+                "thinkingConfig": {"thinkingBudget": 0},
+            },
         },
-        timeout=30.0,
+        timeout=45.0,
     )
-    response.raise_for_status()
-    candidates = response.json()["candidates"]
-    text = "".join(
-        part.get("text", "") for part in candidates[0]["content"]["parts"]
-    ).strip()
+    if response.status_code != 200:
+        raise ValueError(f"gemini http {response.status_code}: {response.text[:300]}")
+    data = response.json()
+    candidates = data.get("candidates") or []
+    if not candidates:
+        raise ValueError(f"gemini returned no candidates: {str(data)[:300]}")
+    parts = candidates[0].get("content", {}).get("parts", [])
+    text = "".join(part.get("text", "") for part in parts).strip()
     if not text:
-        raise ValueError("empty Gemini response")
+        raise ValueError(f"gemini returned no text: {str(candidates[0])[:300]}")
     return text, settings.gemini_model
 
 
@@ -132,10 +143,10 @@ def generate_answer(query: str, chunks: list[RetrievedChunk]) -> tuple[str, str]
         try:
             return _llm_answer(query, chunks)
         except Exception:
-            pass  # API/network failure → next provider
+            logger.warning("anthropic answer failed; trying next provider", exc_info=True)
     if settings.gemini_api_key:
         try:
             return _gemini_answer(query, chunks)
         except Exception:
-            pass  # API/network/rate-limit failure → deterministic fallback
+            logger.warning("gemini answer failed; using extractive fallback", exc_info=True)
     return _extractive_answer(query, chunks)
