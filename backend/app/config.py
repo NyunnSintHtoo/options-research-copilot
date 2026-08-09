@@ -41,7 +41,8 @@ class Settings(BaseModel):
     anthropic_api_key: str | None = os.environ.get("ANTHROPIC_API_KEY") or None
     anthropic_model: str = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5")
     gemini_api_key: str | None = os.environ.get("GEMINI_API_KEY") or None
-    gemini_model: str = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+    # flash-lite has the largest free-tier quota; override via GEMINI_MODEL.
+    gemini_model: str = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash-lite")
 
     # --- retrieval -------------------------------------------------------
     embedding_dim: int = 512
