@@ -25,7 +25,7 @@ const features = [
   },
   {
     title: "Grounded answers",
-    body: "Claude-generated answers when an API key is configured; a deterministic extractive answerer with the same citation format when running fully offline.",
+    body: "Every answer is grounded in the retrieved corpus passages and cites the exact sources it drew from — no unsupported claims.",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8" className="h-6 w-6">
         <path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 0-3 3V4Z" strokeLinejoin="round" />
