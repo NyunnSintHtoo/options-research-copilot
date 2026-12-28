@@ -75,7 +75,7 @@ def _gemini_answer(query: str, chunks: list[RetrievedChunk]) -> tuple[str, str]:
                 # Gemini 2.5 models spend from the same cap on internal
                 # "thinking"; keep it off so the budget goes to the answer.
                 "maxOutputTokens": 1024,
-                "thinkingConfig": {"thinkingBudget": 0},
+                "thinkingConfig": {"thinkingLevel": "minimal"},
             },
         },
         timeout=45.0,
